@@ -3,6 +3,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report
+import os
 import pickle
 
 # Load dataset
@@ -28,7 +29,8 @@ model.fit(X_train, y_train)
 predictions = model.predict(X_test)
 print(classification_report(y_test, predictions))
 
-# Save model
+# Save model (model/ is not in the repo, so create it on a fresh clone)
+os.makedirs("model", exist_ok=True)
 pickle.dump(model, open("model/ml_model.pkl", "wb"))
 pickle.dump(vectorizer, open("model/vectorizer.pkl", "wb"))
 
